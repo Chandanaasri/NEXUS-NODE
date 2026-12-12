@@ -1,0 +1,33 @@
+project:
+  name: NEXUS NODE
+  team: NEXUS NODE
+  problem_statement_id: 26172
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  frame_ms: 25
+  hop_ms: 10
+  n_mels: 40
+  n_fft: 512
+  capture_seconds: 1.0
+
+wake_word:
+  phrase: "hey nexus"
+  model_path: "models/hey_nexus_int8.tflite"
+  threshold: 0.70
+  demo_mode: true
+  output_index: 0
+
+cache:
+  database: "data/nexus_cache.sqlite3"
+
+cloud:
+  enabled: false
+  endpoint_env: "NEXUS_ASR_ENDPOINT"
+  token_env: "NEXUS_ASR_TOKEN"
+  timeout_seconds: 30
+
+logging:
+  level: INFO
+  file: "data/nexus_node.log"
